@@ -7,7 +7,7 @@
 PERMALINK="https://www.vms.de/GTFS_VMS.zip"
 
 RESPONSE=$(curl --insecure --connect-timeout 30 -sI $PERMALINK)
-LOCATION=$(echo $RESPONSE | grep -F -i 'Location:' | sed -e 's/^Location:\s*//i' -e 's/\r$//')
+LOCATION=$(echo $RESPONSE | sed -e 's/\r /\n/g' | grep -F -i 'Location:' | sed -e 's/^Location:\s*//i' -e 's/\r$//')
 
 if [ -n "$RESPONSE" ]
 then
