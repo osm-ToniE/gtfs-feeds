@@ -8,10 +8,10 @@ DATASET_ID="5acb75f0c751df341652c886"
 
 JSON_URL="https://transport.data.gouv.fr/api/datasets/$DATASET_ID"
 
-LOCATION=$(curl --connect-timeout 30 -s $JSON_URL -o -                                     | \
-         jq -r '.resources[] | select(.format=="GTFS") | (.updated + "_" + .original_url)' | \
-         sort                                                                              | \
-         tail -1                                                                           | \
+LOCATION=$(curl --connect-timeout 30 -s $JSON_URL -o -                                                          | \
+         jq -r '.resources[] | select(.format=="GTFS") | select(.id==84170) | (.updated + "_" + .original_url)' | \
+         sort                                                                                                   | \
+         tail -1                                                                                                | \
          sed -e 's/^.*Z_http/http/')
 
 if [ $(echo $LOCATION | grep -c '^http.*lemans') -eq 1 ]
