@@ -8,7 +8,10 @@ RELEASE_URL=$(./get-release-url.sh)
 
 if [ -n "$RELEASE_URL" ]
 then
-    LAST_MODIFIED=$(curl --connect-timeout 30 -sI $RELEASE_URL | grep -F -i 'last-modified:' | sed -e 's/^last-modified:\s*//i')
+    HEADERS=$(curl --connect-timeout 30 -sIv $RELEASE_URL 2>&1)
+    curl_ret_code=$?
+
+    LAST_MODIFIED=$(echo $HEADERS | sed -e 's/\r /\n/g' | grep -F -i 'last-modified:' | sed -e 's/^last-modified:\s*//i')
 
     if [ -n "$LAST_MODIFIED" ]
     then
@@ -18,7 +21,22 @@ then
             RELEASE_DATE=$result
         fi
     else
-        curl --connect-timeout 30 -sI $RELEASE_URL | grep -i '^HTTP/' > ./release_date_error.log
+        if [ $curl_ret_code -ne 0 ]
+        then
+            if [ $curl_ret_code -eq 28 ]
+            then
+                echo "curl returned '$curl_ret_code' - timeout" > ./release_date_error.log
+            elif [ $curl_ret_code -eq 35 ]
+            then
+                echo "curl returned '$curl_ret_code' - SSL connect error. The SSL handshaking failed" > ./release_date_error.log
+            elif [ $curl_ret_code -eq 6 ]
+            then
+                msg=$(echo "$HEADERS" | sed -e 's/\r /\n/g' | grep -v -i 'Closing connection')
+                echo "curl returned '$curl_ret_code' - $msg" > ./release_date_error.log
+            else
+                echo "curl returned '$curl_ret_code'" > ./release_date_error.log
+            fi
+        fi
     fi
 fi
 
