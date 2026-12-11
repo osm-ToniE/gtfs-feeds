@@ -31,7 +31,7 @@ then
                 echo "curl returned '$curl_ret_code' - SSL connect error. The SSL handshaking failed" > ./release_date_error.log
             elif [ $curl_ret_code -eq 6 ]
             then
-                msg=$(echo "$HEADERS" | sed -e 's/\r /\n/g' | grep -v -i 'Closing connection')
+                msg=$(echo "$HEADERS" | sed -e 's/\r /\n/g' | grep -v -i 'connection')
                 echo "curl returned '$curl_ret_code' - $msg" > ./release_date_error.log
             else
                 echo "curl returned '$curl_ret_code'" > ./release_date_error.log
