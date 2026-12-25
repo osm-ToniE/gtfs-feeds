@@ -1,0 +1,2 @@
+id,prepared,network,network_short,network_guid,gtfs_agency_is_operator,trip_id_regex,gtfs_short_name_hack1,ptna_analysis
+1,,"Gorzów","","PL-08-MZK-Gorzow-Wielkopolski",0,"",0,"PL-08-MZK-Gorzow-Wielkopolski"

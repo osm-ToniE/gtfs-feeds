@@ -1,0 +1,2 @@
+id,prepared,network,network_short,network_guid,gtfs_agency_is_operator,trip_id_regex,gtfs_short_name_hack1,ptna_analysis
+1,,"ZTM Kielce","","PL-26-ZTM-Kielce",0,"",0,"PL-26-ZTM-Kielce"
