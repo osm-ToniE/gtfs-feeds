@@ -1,0 +1,2 @@
+id,prepared,network,network_short,network_guid,gtfs_agency_is_operator,trip_id_regex,gtfs_short_name_hack1,ptna_analysis
+1,,"MZK Ełk","","PL-28-MZK-Elk",0,"",0,"PL-28-MZK-Elk"
